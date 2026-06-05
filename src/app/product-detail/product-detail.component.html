@@ -1,0 +1,74 @@
+<div class="detail-wrapper">
+
+  <div *ngIf="loading" class="state-center">
+    <mat-spinner diameter="44"></mat-spinner>
+  </div>
+
+  <div *ngIf="error && !loading" class="state-center">
+    <mat-icon class="error-icon">error_outline</mat-icon>
+    <p>No se pudo cargar el producto.</p>
+    <button mat-stroked-button (click)="close()">Cerrar</button>
+  </div>
+
+  <ng-container *ngIf="!loading && !error && product">
+
+    <div class="detail-header">
+      <div class="header-info">
+        <span class="category-badge">{{ product.category }}</span>
+        <h2 class="product-title">{{ product.title }}</h2>
+        <div class="header-meta">
+          <span class="price">${{ product.price | number:'1.2-2' }}</span>
+          <app-star-rating [rating]="product.rating"></app-star-rating>
+        </div>
+      </div>
+      <button mat-icon-button class="close-btn" (click)="close()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <mat-dialog-content class="detail-content">
+
+      <app-image-carousel [images]="product.images" height="260px"></app-image-carousel>
+
+      <section class="section">
+        <h3 class="section-title">Descripción</h3>
+        <p class="description">{{ product.description }}</p>
+      </section>
+
+      <section class="section">
+        <h3 class="section-title">Dimensiones</h3>
+        <div class="dimensions">
+          <div class="dim-item">
+            <span class="dim-label">Ancho</span>
+            <span class="dim-value">{{ product.dimensions.width }} cm</span>
+          </div>
+          <div class="dim-item">
+            <span class="dim-label">Alto</span>
+            <span class="dim-value">{{ product.dimensions.height }} cm</span>
+          </div>
+          <div class="dim-item">
+            <span class="dim-label">Profundidad</span>
+            <span class="dim-value">{{ product.dimensions.depth }} cm</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h3 class="section-title">Reseñas ({{ product.reviews.length }})</h3>
+        <div class="reviews">
+          <div *ngFor="let review of product.reviews" class="review-card">
+            <div class="review-header">
+              <span class="reviewer-name">{{ review.reviewerName }}</span>
+              <app-star-rating [rating]="review.rating"></app-star-rating>
+            </div>
+            <p class="review-comment">{{ review.comment }}</p>
+            <span class="review-date">{{ review.date | date:'mediumDate' }}</span>
+          </div>
+        </div>
+      </section>
+
+    </mat-dialog-content>
+
+  </ng-container>
+
+</div>

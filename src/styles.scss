@@ -1,1 +1,53 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+@use 'styles/variables' as vars;
+@use 'styles/reset';
+
+@include mat.core();
+
+$pila-theme: mat.define-theme((
+  color: (
+    theme-type: dark,
+    primary: mat.$azure-palette,
+  ),
+  density: (scale: 0),
+));
+
+:root {
+  @include mat.all-component-themes($pila-theme);
+}
+
+html, body {
+  height: 100%;
+  background-color: vars.$color-bg;
+  color: vars.$color-white;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+}
+
+/* Dialog: fondo azul institucional */
+.pila-dialog .mat-mdc-dialog-container {
+  background-color: vars.$color-primary;
+  color: vars.$color-white;
+  padding: 0;
+}
+
+/* Sidenav: fondo oscuro */
+.mat-drawer {
+  background-color: vars.$color-surface !important;
+}
+
+/* Select options panel */
+.mat-mdc-select-panel {
+  background-color: vars.$color-surface !important;
+}
+
+/* Form field dark overrides */
+.mat-mdc-form-field {
+  --mdc-outlined-text-field-label-text-color: rgba(255, 255, 255, 0.6);
+  --mdc-outlined-text-field-outline-color: rgba(255, 255, 255, 0.25);
+  --mdc-outlined-text-field-hover-outline-color: rgba(255, 255, 255, 0.5);
+  --mdc-outlined-text-field-input-text-color: #FFFFFF;
+}

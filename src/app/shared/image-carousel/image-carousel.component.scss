@@ -1,0 +1,47 @@
+@use 'variables' as vars;
+
+.carousel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px 8px 0 0;
+  background-color: vars.$color-card-bg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.55) !important;
+  color: vars.$color-white !important;
+
+  &--prev { left: 4px; }
+  &--next { right: 4px; }
+}
+
+.carousel-dots {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+
+  &--active { background: vars.$color-white; }
+}

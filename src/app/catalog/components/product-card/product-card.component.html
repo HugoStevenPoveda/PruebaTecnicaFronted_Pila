@@ -1,0 +1,45 @@
+<mat-card class="product-card" (click)="openDetail.emit(product)">
+
+  <app-image-carousel [images]="product.images" height="200px"></app-image-carousel>
+
+  <mat-card-content class="card-content">
+    <h3 class="product-title">{{ product.title }}</h3>
+
+    <div class="product-meta">
+      <span class="product-price">${{ product.price | number:'1.2-2' }}</span>
+      <app-star-rating [rating]="product.rating"></app-star-rating>
+    </div>
+
+    <div class="chips">
+      <span class="chip chip--category">{{ product.category }}</span>
+      <span class="chip" [ngClass]="stockClass">{{ stockLabel }}</span>
+    </div>
+  </mat-card-content>
+
+  <mat-card-actions class="card-actions">
+
+    <button
+      *ngIf="((quantity$ | async) ?? 0) === 0"
+      mat-flat-button
+      class="btn-add"
+      (click)="add($event)">
+      <mat-icon>add_shopping_cart</mat-icon>
+      Agregar
+    </button>
+
+    <div
+      *ngIf="(quantity$ | async) as qty"
+      class="qty-control"
+      (click)="$event.stopPropagation()">
+      <button mat-icon-button class="qty-btn" (click)="decrement($event)">
+        <mat-icon>{{ qty === 1 ? 'delete_outline' : 'remove' }}</mat-icon>
+      </button>
+      <span class="qty-value">{{ qty }}</span>
+      <button mat-icon-button class="qty-btn" (click)="increment($event)">
+        <mat-icon>add</mat-icon>
+      </button>
+    </div>
+
+  </mat-card-actions>
+
+</mat-card>

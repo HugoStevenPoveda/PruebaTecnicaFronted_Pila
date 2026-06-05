@@ -1,0 +1,66 @@
+<div class="sidebar-container">
+
+  <div class="sidebar-header">
+    <h3 class="sidebar-title">
+      <mat-icon>shopping_cart</mat-icon>
+      Mi Carrito
+    </h3>
+    <button mat-icon-button class="close-sidebar-btn" (click)="closed.emit()" aria-label="Cerrar carrito">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+  </div>
+
+  <div class="sidebar-content">
+    <ng-container *ngIf="items$ | async as items">
+
+      <div *ngIf="items.length === 0" class="empty-cart">
+        <mat-icon class="empty-icon">shopping_cart_checkout</mat-icon>
+        <p>Tu carrito está vacío</p>
+      </div>
+
+      <div *ngIf="items.length > 0" class="cart-items">
+        <div *ngFor="let item of items; trackBy: trackById" class="cart-item">
+
+          <img [src]="item.product.thumbnail" [alt]="item.product.title" class="item-thumbnail" />
+
+          <div class="item-info">
+            <p class="item-title">{{ item.product.title }}</p>
+            <span class="item-unit-price">${{ item.product.price | number:'1.2-2' }} / ud</span>
+
+            <div class="qty-row">
+              <div class="qty-control">
+                <button mat-icon-button class="qty-btn" (click)="decrement(item.product.id)">
+                  <mat-icon>{{ item.quantity === 1 ? 'delete_outline' : 'remove' }}</mat-icon>
+                </button>
+                <span class="qty-value">{{ item.quantity }}</span>
+                <button mat-icon-button class="qty-btn" (click)="increment(item.product.id)">
+                  <mat-icon>add</mat-icon>
+                </button>
+              </div>
+              <span class="item-subtotal">${{ (item.product.price * item.quantity) | number:'1.2-2' }}</span>
+            </div>
+          </div>
+
+          <button mat-icon-button class="remove-btn" (click)="remove(item.product.id)" matTooltip="Eliminar">
+            <mat-icon>close</mat-icon>
+          </button>
+
+        </div>
+      </div>
+
+    </ng-container>
+  </div>
+
+  <div class="sidebar-footer" *ngIf="(items$ | async)?.length">
+    <mat-divider></mat-divider>
+    <div class="total-row">
+      <span>Total</span>
+      <span class="total-amount">${{ total$ | async | number:'1.2-2' }}</span>
+    </div>
+    <button mat-flat-button class="checkout-btn">
+      <mat-icon>shopping_bag</mat-icon>
+      Finalizar compra
+    </button>
+  </div>
+
+</div>

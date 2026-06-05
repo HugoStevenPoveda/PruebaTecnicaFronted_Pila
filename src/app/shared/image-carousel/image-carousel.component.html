@@ -1,0 +1,25 @@
+<div class="carousel" [style.height]="height">
+  <img
+    [src]="currentImage"
+    [alt]="'Imagen ' + (currentIndex + 1)"
+    (error)="onImageError($event)"
+  />
+
+  <ng-container *ngIf="images.length > 1">
+    <button mat-icon-button class="carousel-btn carousel-btn--prev" (click)="prev($event)">
+      <mat-icon>chevron_left</mat-icon>
+    </button>
+    <button mat-icon-button class="carousel-btn carousel-btn--next" (click)="next($event)">
+      <mat-icon>chevron_right</mat-icon>
+    </button>
+
+    <div class="carousel-dots">
+      <span
+        *ngFor="let img of images; let i = index"
+        class="dot"
+        [class.dot--active]="i === currentIndex"
+        (click)="goTo(i, $event)">
+      </span>
+    </div>
+  </ng-container>
+</div>

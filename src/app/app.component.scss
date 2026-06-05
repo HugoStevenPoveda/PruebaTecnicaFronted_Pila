@@ -1,0 +1,30 @@
+@use 'variables' as vars;
+
+.app-container {
+  height: 100vh;
+  background-color: vars.$color-bg;
+}
+
+.app-content {
+  background-color: vars.$color-bg;
+}
+
+.app-toolbar {
+  background-color: vars.$color-primary !important;
+  color: vars.$color-white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  button { color: vars.$color-white; }
+}
+
+.toolbar-brand {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.spacer { flex: 1; }
+
+main { min-height: calc(100vh - 64px); }

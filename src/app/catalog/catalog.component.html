@@ -1,0 +1,58 @@
+<div class="catalog-container">
+
+  <div class="sticky-bar">
+    <div class="catalog-toolbar">
+      <div class="controls">
+
+        <mat-form-field appearance="outline" class="control-field">
+          <mat-label>Categoría</mat-label>
+          <mat-select [(ngModel)]="selectedCategory" (ngModelChange)="onCategoryChange()">
+            <mat-option [value]="null">Todas las categorías</mat-option>
+            <mat-option *ngFor="let cat of categories$ | async" [value]="cat">
+              {{ cat }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="control-field">
+          <mat-label>Ordenar por</mat-label>
+          <mat-select [(ngModel)]="selectedSort" (ngModelChange)="onSortChange()">
+            <mat-option *ngFor="let opt of sortOptions" [value]="opt.value">
+              {{ opt.label }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+      </div>
+    </div>
+
+    <div *ngIf="selectedCategory" class="active-filter">
+      <mat-icon>label</mat-icon>
+      <span>{{ selectedCategory }}</span>
+      <button mat-icon-button class="clear-btn" (click)="selectedCategory = null; onCategoryChange()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="loading$ | async" class="loading-wrapper">
+    <mat-spinner diameter="52"></mat-spinner>
+    <p>Cargando productos...</p>
+  </div>
+
+  <ng-container *ngIf="!(loading$ | async)">
+    <div *ngIf="(products$ | async)?.length === 0" class="empty-results">
+      <mat-icon>search_off</mat-icon>
+      <p>No hay productos en esta categoría.</p>
+    </div>
+
+    <div *ngIf="(products$ | async)?.length" class="grid">
+      <app-product-card
+        *ngFor="let product of products$ | async"
+        [product]="product"
+        (openDetail)="openDetail($event)">
+      </app-product-card>
+    </div>
+  </ng-container>
+
+</div>
